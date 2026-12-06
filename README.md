@@ -63,6 +63,33 @@ stow nvim                   # Just neovim config
 stow i3                     # Just i3 config
 ```
 
+## Agent box: stock Mint, no i3
+
+Use `bootstrap.sh` for a full desktop (i3, Kanata, apps, stowed dotfiles). Use
+the agent box profile when the machine only needs to host coding agents: stock
+Linux Mint (Cinnamon is fine), no i3, and no passwordless sudo. It touches only
+`~/.local`, `~/.config/systemd/user`, and one line in `~/.bashrc`.
+
+```bash
+git clone https://github.com/shanekunz/Linux-IroncladMint.git ~/dotfiles
+cd ~/dotfiles
+./scripts/install-agent-box.sh              # toolchain + T3 + user service
+./scripts/install-agent-box.sh --no-service # skip the systemd unit
+./scripts/install-agent-box.sh --no-t3      # toolchain only
+```
+
+It installs mise (verified release binary, not `curl | sh`) with node LTS, bun,
+pnpm, uv, tmux, jq, ripgrep, fd and bat; `gh` from its release tarball; and T3
+Code via `install-t3-code.sh` into `~/.local/opt`. The optional
+`t3-serve.service` runs `t3 serve --host 127.0.0.1 --port 3773 --no-browser ~/code`
+as a user service. The script is idempotent and prints what it installed versus
+what was already present. To keep the service running after logout, run
+`sudo loginctl enable-linger $USER` once by hand.
+
+`install-t3-code.sh` also works on a full desktop: it installs the latest
+`t3-<version>-linux-{x64,arm64}.tar.gz` release into `~/.local/opt` and links
+`~/.local/bin/t3`.
+
 ## What Gets Installed
 
 ### Core System
