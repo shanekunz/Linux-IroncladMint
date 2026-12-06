@@ -37,7 +37,6 @@ terminal:
 web:
   backend: ddgs
 browser:
-  backend: browser-use
   inactivity_timeout: 120
   headed: false
   restrict_evaluate: true
@@ -99,7 +98,7 @@ skills:
 onboarding:
   seen:
     openclaw_residue_cleanup: true
-_config_version: 49
+_config_version: 56
 platform_toolsets:
   cli:
     - browser
