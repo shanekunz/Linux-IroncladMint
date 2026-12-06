@@ -49,7 +49,6 @@ cursor-style = block
 
 # Use server-side decorations (let i3 handle borders)
 window-decoration = server
-gtk-adwaita = false
 
 keybind = shift+enter=text:\x1b\r
 
