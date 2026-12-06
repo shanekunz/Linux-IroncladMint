@@ -52,8 +52,12 @@ obsbot/.local/src/
 
 # Hermes personal data: agent memories, personal state, and runtime workspace
 # stay local. This repo is public.
-hermes/.hermes/memories/
-hermes/.hermes/skills/gaming-companion/references/state.md
+# Allowlist: track only the shared config. The installer drops .env, logs, caches,
+# bundled tools and its own checkout here (found on peanut, Dec 2026).
+hermes/.hermes/*
+!hermes/.hermes/config.yaml
+!hermes/.hermes/.no-bundled-skills
+!hermes/.hermes/workspace/
 hermes/.hermes/workspace/*
 !hermes/.hermes/workspace/.gitkeep
 
