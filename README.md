@@ -634,7 +634,7 @@ This script safely:
 - Runs `apt`, `flatpak`, and `snap` updates where available
 - Ensures system Flatpaks have NVIDIA graphics drivers matching both the running driver and the installed APT driver before reboot
 - Updates `mise` itself and installed `mise`-managed tools
-- Re-runs the dotfiles install scripts (`master-install.sh` on Linux, `install-wsl-safe.sh` on WSL), including managed direct installs such as Beads, Claude Code, OpenCode, fzf, Kanata, LazyGit, Starship, and Sunshine
+- Re-runs the dotfiles install scripts (`master-install.sh` on Linux, `install-wsl-safe.sh` on WSL), including managed direct installs such as Beads, Dolt, Claude Code, OpenCode, fzf, Kanata, LazyGit, Starship, and Sunshine
 - Re-deploys dotfiles with `stow-dotfiles.sh`
 
 Some desktop applications use their own built-in updater and are intentionally not replaced by this script.
@@ -679,6 +679,7 @@ This setup prioritizes **latest versions** over Ubuntu's stable (often outdated)
 - **Direct downloads** for Discord, Zoom
 - **mise** - Universal version manager for Node.js, .NET, Rust, Python, Go, and more
 - **Beads** - Agent task tracker installed via official CLI installer
+- **Dolt** - SQL database Beads stores issues in; installed to `~/.local/bin` from GitHub releases
 
 ## Troubleshooting
 
