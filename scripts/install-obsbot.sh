@@ -1,5 +1,9 @@
 #!/bin/bash
 # Build and install Obsbot Tiny 2 controller from source
+#
+# Source: https://github.com/cgevans/tiny2 (the maintained upstream; the old
+# feschber/obsbot-tiny2 fork was deleted). It builds the same obsbot-gui binary
+# into the same path, so the obsbot stow package's desktop file still applies.
 
 set -e
 
@@ -26,14 +30,22 @@ fi
 # Create directory
 mkdir -p ~/.local/src
 
-# Clone the repository
-if [ ! -d "$HOME/.local/src/obsbot-tiny2" ]; then
-    cd ~/.local/src
-    git clone https://github.com/feschber/obsbot-tiny2.git
+REPO_URL="https://github.com/cgevans/tiny2.git"
+SRC_DIR="$HOME/.local/src/obsbot-tiny2"
+
+# Clone the repository, or repoint a clone of the deleted fork
+if [ ! -d "$SRC_DIR/.git" ]; then
+    git clone "$REPO_URL" "$SRC_DIR"
+elif [ "$(git -C "$SRC_DIR" remote get-url origin)" != "$REPO_URL" ]; then
+    echo -e "${YELLOW}[install-obsbot]${NC} Switching the existing clone to $REPO_URL..."
+    git -C "$SRC_DIR" remote set-url origin "$REPO_URL"
+    git -C "$SRC_DIR" fetch --prune origin
+    git -C "$SRC_DIR" remote set-head origin --auto
+    git -C "$SRC_DIR" checkout -B main origin/HEAD
 fi
 
 # Build the project
-cd ~/.local/src/obsbot-tiny2
+cd "$SRC_DIR"
 cargo build --release
 
 echo -e "${GREEN}[install-obsbot]${NC} Obsbot Tiny 2 controller built successfully!"

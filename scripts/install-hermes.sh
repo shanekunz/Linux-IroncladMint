@@ -43,9 +43,16 @@ trap 'rm -f "$installer"' EXIT
 echo -e "${YELLOW}[install-hermes]${NC} Downloading the official installer..."
 curl -fsSL https://hermes-agent.nousresearch.com/install.sh -o "$installer"
 
+# The installer no longer takes --no-skills. Its replacement is the profile's
+# .no-bundled-skills marker: while it exists, the installer, `hermes update`,
+# and every startup sync seed only Hermes's essential skills. Same effect as
+# `hermes skills opt-out`, written before install so nothing is seeded.
+hermes_home="${HERMES_HOME:-$HOME/.hermes}"
+mkdir -p "$hermes_home"
+touch "$hermes_home/.no-bundled-skills"
+
 bash "$installer" \
     --skip-setup \
-    --no-skills \
     --skip-computer-use
 
 ensure_hermes_extras
