@@ -13,6 +13,7 @@ RELEASE_JSON=$(curl -fsSL https://api.github.com/repos/LizardByte/Sunshine/relea
 SUNSHINE_VERSION=$(printf '%s' "$RELEASE_JSON" | jq -r '.tag_name | ltrimstr("v")')
 
 # Linux Mint inherits Ubuntu package ABI compatibility from its base codename.
+# shellcheck source=/dev/null
 . /etc/os-release
 case "${UBUNTU_CODENAME:-$VERSION_CODENAME}" in
     jammy)
@@ -27,8 +28,12 @@ case "${UBUNTU_CODENAME:-$VERSION_CODENAME}" in
         ;;
 esac
 
-PACKAGE_NAME="sunshine-ubuntu-${UBUNTU_VERSION}-amd64.deb"
-DOWNLOAD_URL=$(printf '%s' "$RELEASE_JSON" | jq -r --arg package "$PACKAGE_NAME" '.assets[] | select(.name == $package) | .browser_download_url')
+ARCH=$(dpkg --print-architecture)
+# Release assets are named sunshine_<version>-1+ubuntu<release>_<arch>.deb
+PACKAGE_SUFFIX="+ubuntu${UBUNTU_VERSION}_${ARCH}.deb"
+PACKAGE_NAME="sunshine_*${PACKAGE_SUFFIX}"
+DOWNLOAD_URL=$(printf '%s' "$RELEASE_JSON" | jq -r --arg suffix "$PACKAGE_SUFFIX" \
+    '[.assets[] | select(.name | startswith("sunshine_") and endswith($suffix)) | .browser_download_url][0] // empty')
 INSTALLED_VERSION=$(dpkg-query -W -f='${Version}' sunshine 2>/dev/null || true)
 
 if [ -n "$INSTALLED_VERSION" ] && dpkg --compare-versions "$INSTALLED_VERSION" ge "$SUNSHINE_VERSION"; then
